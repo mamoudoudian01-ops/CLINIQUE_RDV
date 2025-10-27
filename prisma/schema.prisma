@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+model Patient {
+  id        Int       @id @default(autoincrement())
+  nom       String
+  age       Int
+  email     String?        // optionnel
+  telephone String?        // optionnel
+  createdAt DateTime @default(now()) // ajouté pour le tri
+  rendezvous Rendezvous[]
+}
+
+model Docteur {
+  id        Int       @id @default(autoincrement())
+  nom       String
+  specialite String
+  email     String?  
+  telephone String?
+  createdAt DateTime @default(now())
+  rendezvous Rendezvous[]
+}
+
+model Rendezvous {
+  id         Int      @id @default(autoincrement())
+  date       DateTime
+  patient    Patient  @relation(fields: [patientId], references: [id])
+  patientId  Int
+  docteur    Docteur  @relation(fields: [docteurId], references: [id])
+  docteurId  Int
+  createdAt  DateTime @default(now())
+}
